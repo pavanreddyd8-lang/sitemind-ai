@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sitemind
+    username: postgres
+    password: pavan@143
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true
+
+
+
+    properties:
+      hibernate:
+        format_sql: true
+
+  application:
+    name: backend
+
+server:
+  port: 8080
+
+jwt:
+  secret: 7b3e8a5f5b6d4a3c2e1f9a8b7c6d5e4f7b3e8a5f5b6d4a3c2e1f9a8b7c6d5e4f
+  expiration: 3600000

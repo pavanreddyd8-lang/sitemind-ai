@@ -66,4 +66,22 @@ public class JwtServiceImpl implements JwtService {
     public long getExpirationInSeconds() {
         return jwtProperties.getExpiration() / 1000;
     }
+    @Override
+    public boolean isTokenValid(String token) {
+        try {
+            Jwts.parser()
+                    .verifyWith(
+                            Keys.hmacShaKeyFor(
+                                    jwtProperties.getSecret().getBytes(StandardCharsets.UTF_8)
+                            )
+                    )
+                    .build()
+                    .parseSignedClaims(token);
+
+            return true;
+
+        } catch (Exception ex) {
+            return false;
+        }
+    }
 }

@@ -47,7 +47,7 @@ function LoginPage() {
 
             saveToken(response.data.accessToken);
 
-            navigate(ROUTES.HOME);
+            navigate(ROUTES.DASHBOARD);
 
         } catch (error) {
 

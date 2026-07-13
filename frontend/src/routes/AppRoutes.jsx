@@ -12,6 +12,7 @@ import ROUTES from "../constants/routes";
 import DashboardPage from "../pages/Dashboard/DashboardPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 import HomePage from "../pages/Home/HomePage";
+import CreateSitePage from "../pages/site/CreateSitePage.jsx";
 function AppRoutes() {
 
     return (
@@ -49,6 +50,10 @@ function AppRoutes() {
                 <Route
                     path={ROUTES.REGISTER}
                     element={<RegisterPage />}
+                />
+                <Route
+                    path="/sites/new"
+                    element={<CreateSitePage />}
                 />
 
             </Routes>

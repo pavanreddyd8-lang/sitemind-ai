@@ -45,18 +45,24 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponse login(LoginRequest request) {
+        System.out.println("Incoming email: [" + request.getEmail() + "]");
 
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Invalid email or password"));
+                .orElseThrow(() -> {
+                    System.out.println("❌ User not found: " + request.getEmail());
+                    return new IllegalArgumentException("Invalid email or password");
+                });
 
-        if (!passwordEncoder.matches(
-                request.getPassword(),
-                user.getPassword())) {
+        System.out.println("✅ User found: " + user.getEmail());
 
+        boolean passwordMatches =
+                passwordEncoder.matches(request.getPassword(), user.getPassword());
+
+        System.out.println("Password matches: " + passwordMatches);
+
+        if (!passwordMatches) {
             throw new IllegalArgumentException("Invalid email or password");
         }
-
         String accessToken = jwtService.generateToken(user);
 
         return LoginResponse.builder()

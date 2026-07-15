@@ -1,13 +1,25 @@
 import { useState } from "react";
-import { Box, Card, CardContent, Typography } from "@mui/material";
+import {
+    Box,
+    Card,
+    CardContent,
+    Typography,
+    Snackbar,
+    Alert
+} from "@mui/material";
 import { FormProvider, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import WizardStepper from "./WizardStepper";
 import WizardFooter from "./WizardFooter";
 
 import SiteInformationStep from "./steps/SiteInformationStep";
-import SiteSetupStep from "./steps/SiteSetupStep.jsx";
+import SiteSetupStep from "./steps/SiteSetupStep";
 import ReviewStep from "./steps/ReviewStep";
+
+import { mapWizardToCreateSiteRequest } from "../../../mappers/siteMapper";
+import { useCreateSite } from "../../../hooks/useCreateSite";
+import ROUTES from "../../../constants/routes.js";
 
 const steps = [
     "Site Information",
@@ -52,9 +64,13 @@ function ConstructionSiteWizard() {
             constructionProgress: "",
 
             documents: {
+
                 siteLayout: null,
+
                 blueprint: null,
+
                 siteImages: []
+
             },
 
             cctvOption: "LATER",
@@ -85,7 +101,35 @@ function ConstructionSiteWizard() {
 
     });
 
+    const navigate = useNavigate();
+
+    const createSiteMutation = useCreateSite();
+
     const [activeStep, setActiveStep] = useState(0);
+
+    const [successOpen, setSuccessOpen] = useState(false);
+
+    const onSubmit = (values) => {
+
+        const payload = mapWizardToCreateSiteRequest(values);
+
+        createSiteMutation.mutate(payload, {
+
+            onSuccess: (site) => {
+
+                setSuccessOpen(true);
+
+                setTimeout(() => {
+
+                    navigate(ROUTES.SITE_WORKSPACE(id));
+
+                }, 800);
+
+            }
+
+        });
+
+    };
 
     const next = async () => {
 
@@ -103,9 +147,13 @@ function ConstructionSiteWizard() {
 
         if (activeStep < steps.length - 1) {
 
-            setActiveStep((prev) => prev + 1);
+            setActiveStep(prev => prev + 1);
+
+            return;
 
         }
+
+        methods.handleSubmit(onSubmit)();
 
     };
 
@@ -113,7 +161,7 @@ function ConstructionSiteWizard() {
 
         if (activeStep > 0) {
 
-            setActiveStep((prev) => prev - 1);
+            setActiveStep(prev => prev - 1);
 
         }
 
@@ -186,11 +234,25 @@ function ConstructionSiteWizard() {
                             totalSteps={steps.length}
                             onBack={back}
                             onNext={next}
+                            loading={createSiteMutation.isPending}
                         />
 
                     </CardContent>
 
                 </Card>
+
+                <Snackbar
+                    open={successOpen}
+                    autoHideDuration={1500}
+                >
+
+                    <Alert severity="success">
+
+                        Construction Site Created Successfully
+
+                    </Alert>
+
+                </Snackbar>
 
             </Box>
 

@@ -1,24 +1,53 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# ==========================
+# IntelliJ
+# ==========================
 
-node_modules
-dist
-dist-ssr
-*.local
+.idea/
+*.iml
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# ==========================
+# Java
+# ==========================
+
+target/
+build/
+out/
+
+# ==========================
+# Node
+# ==========================
+
+node_modules/
+dist/
+
+# ==========================
+# Python
+# ==========================
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+venv/
+.venv/
+env/
+
+# ==========================
+# Ollama
+# ==========================
+
+uploads/
+
+# ==========================
+# OS
+# ==========================
+
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# ==========================
+# Logs
+# ==========================
+
+*.log

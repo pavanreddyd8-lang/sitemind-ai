@@ -8,7 +8,9 @@ import java.util.List;
 public interface SiteService {
 
     SiteResponse createSite(CreateSiteRequest request);
+
     List<SiteResponse> getMySites();
 
+    SiteResponse getSite(Long siteId);
 
 }

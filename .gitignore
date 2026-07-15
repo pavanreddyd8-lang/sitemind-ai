@@ -1,0 +1,54 @@
+# ==========================
+# Python Virtual Environments
+# ==========================
+
+venv/
+.venv/
+env/
+**/venv/
+
+# ==========================
+# Python Cache
+# ==========================
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ==========================
+# YOLO Output
+# ==========================
+
+runs/
+
+# ==========================
+# Uploads
+# ==========================
+
+uploads/
+
+# ==========================
+# Archives
+# ==========================
+
+*.zip
+
+# ==========================
+# IDE
+# ==========================
+
+# Python cache
+**/__pycache__/
+
+# AI uploads
+ai-service/uploads/
+
+# SQLite DB
+ai-service/sitemind.db
+
+# YOLO model (if you don't want to version it)
+*.pt
+
+.idea/
+.vscode/

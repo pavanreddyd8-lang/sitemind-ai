@@ -1,5 +1,6 @@
 package com.sitemind.site.dto.response;
 
+import com.sitemind.site.enums.ConstructionType;
 import com.sitemind.site.enums.SiteStatus;
 import com.sitemind.site.enums.SiteType;
 import lombok.Builder;
@@ -26,4 +27,6 @@ public class SiteResponse {
     private String country;
 
     private SiteStatus status;
+
+    private ConstructionType constructionType;
 }

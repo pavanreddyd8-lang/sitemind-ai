@@ -2,6 +2,8 @@ package com.sitemind.site.entity;
 
 import com.sitemind.common.entity.BaseEntity;
 import com.sitemind.company.entity.Company;
+import com.sitemind.site.enums.ConstructionProgress;
+import com.sitemind.site.enums.ConstructionType;
 import com.sitemind.site.enums.SiteStatus;
 import com.sitemind.site.enums.SiteType;
 import jakarta.persistence.*;
@@ -36,6 +38,10 @@ public class Site extends BaseEntity {
     @Column(name = "site_type", nullable = false)
     private SiteType siteType;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "construction_type")
+    private ConstructionType constructionType;
+
     @Column(nullable = false)
     private String address;
 
@@ -58,8 +64,19 @@ public class Site extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "estimated_workers")
+    private Integer estimatedWorkers;
+
+    @Column(name = "estimated_floors")
+    private Integer estimatedFloors;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "construction_progress")
+    private ConstructionProgress constructionProgress;
+
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(nullable = false)
     private SiteStatus status = SiteStatus.ACTIVE;
+
 }

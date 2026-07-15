@@ -27,3 +27,7 @@ server:
 jwt:
   secret: 7b3e8a5f5b6d4a3c2e1f9a8b7c6d5e4f7b3e8a5f5b6d4a3c2e1f9a8b7c6d5e4f
   expiration: 3600000
+
+ai:
+  service:
+    url: http://localhost:8000

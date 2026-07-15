@@ -6,11 +6,26 @@ import {
     Stack
 } from "@mui/material";
 
+import { useNavigate } from "react-router-dom";
+
 export default function SiteCard({ site }) {
+
+    const navigate = useNavigate();
 
     return (
 
-        <Card elevation={1}>
+        <Card
+            elevation={1}
+            sx={{
+                cursor: "pointer",
+                transition: "0.2s",
+                "&:hover": {
+                    transform: "translateY(-4px)",
+                    boxShadow: 6
+                }
+            }}
+            onClick={() => navigate(`/sites/${site.id}`)}
+        >
 
             <CardContent>
 

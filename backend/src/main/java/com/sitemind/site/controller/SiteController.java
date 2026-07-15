@@ -21,6 +21,7 @@ public class SiteController {
     @ResponseStatus(HttpStatus.CREATED)
     public SiteResponse createSite(
             @Valid @RequestBody CreateSiteRequest request) {
+        System.out.println(">>> CREATE SITE SERVICE CALLED");
 
         return siteService.createSite(request);
     }
@@ -28,6 +29,14 @@ public class SiteController {
     public List<SiteResponse> getMySites() {
 
         return siteService.getMySites();
+
+    }
+
+    @GetMapping("/{siteId}")
+    public SiteResponse getSite(
+            @PathVariable Long siteId) {
+
+        return siteService.getSite(siteId);
 
     }
 }

@@ -13,6 +13,8 @@ import DashboardPage from "../pages/Dashboard/DashboardPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 import HomePage from "../pages/Home/HomePage";
 import CreateSitePage from "../pages/site/CreateSitePage.jsx";
+import SiteOverviewPage from "../pages/site/SiteOverviewPage";
+
 function AppRoutes() {
 
     return (
@@ -53,7 +55,20 @@ function AppRoutes() {
                 />
                 <Route
                     path="/sites/new"
-                    element={<CreateSitePage />}
+                    element={
+                        <ProtectedRoute>
+                            <CreateSitePage />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/sites/:siteId"
+                    element={
+                        <ProtectedRoute>
+                            <SiteOverviewPage />
+                        </ProtectedRoute>
+                    }
                 />
 
             </Routes>

@@ -1,8 +1,11 @@
 package com.sitemind.site.dto.request;
 
+import com.sitemind.site.enums.ConstructionProgress;
+import com.sitemind.site.enums.ConstructionType;
 import com.sitemind.site.enums.SiteType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -18,6 +21,9 @@ public class CreateSiteRequest {
 
     @NotNull(message = "Site type is required")
     private SiteType siteType;
+
+    @NotNull(message = "Construction type is required")
+    private ConstructionType constructionType;
 
     @NotBlank(message = "Address is required")
     private String address;
@@ -36,4 +42,13 @@ public class CreateSiteRequest {
     private LocalDate expectedCompletionDate;
 
     private String description;
+
+    @PositiveOrZero(message = "Estimated workers cannot be negative")
+    private Integer estimatedWorkers;
+
+    @PositiveOrZero(message = "Estimated floors cannot be negative")
+    private Integer estimatedFloors;
+
+    private ConstructionProgress constructionProgress;
+
 }

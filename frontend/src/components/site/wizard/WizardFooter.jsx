@@ -5,7 +5,8 @@ function WizardFooter({
                           activeStep,
                           totalSteps,
                           onBack,
-                          onNext
+                          onNext,
+                          loading
 
                       }) {
 
@@ -19,7 +20,7 @@ function WizardFooter({
 
             <Button
                 variant="outlined"
-                disabled={activeStep === 0}
+                disabled={activeStep === 0 || loading}
                 onClick={onBack}
             >
                 Back
@@ -27,11 +28,14 @@ function WizardFooter({
 
             <Button
                 variant="contained"
+                disabled={loading}
                 onClick={onNext}
             >
-                {activeStep === totalSteps - 1
-                    ? "Finish"
-                    : "Continue"}
+                {loading
+                    ? "Creating..."
+                    : activeStep === totalSteps - 1
+                        ? "Create Site"
+                        : "Continue"}
             </Button>
 
         </Box>

@@ -29,49 +29,53 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-
-        final String authHeader = request.getHeader("Authorization");
-
         System.out.println("========== JWT FILTER ==========");
-        System.out.println("Authorization Header: " + authHeader);
+        System.out.println(request.getMethod() + " " + request.getRequestURI());
+
+        String authHeader = request.getHeader("Authorization");
+        System.out.println("Authorization: " + authHeader);
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            System.out.println("No bearer token");
             filterChain.doFilter(request, response);
             return;
         }
 
         String jwt = authHeader.substring(7);
-        System.out.println("JWT: " + jwt);
 
-        if (!jwtService.isTokenValid(jwt)) {
+        boolean valid = jwtService.isTokenValid(jwt);
+        System.out.println("JWT valid: " + valid);
+
+        if (!valid) {
             filterChain.doFilter(request, response);
             return;
         }
 
         String email = jwtService.extractUsername(jwt);
-        System.out.println("Email from JWT: " + email);
+        System.out.println("Email: " + email);
 
-        if (email != null &&
-                SecurityContextHolder.getContext().getAuthentication() == null) {
+        UserDetails userDetails =
+                userDetailsService.loadUserByUsername(email);
 
-            UserDetails userDetails =
-                    userDetailsService.loadUserByUsername(email);
-            System.out.println("Loaded User: " + userDetails.getUsername());
+        System.out.println("Loaded user: " + userDetails.getUsername());
 
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(
-                            userDetails,
-                            null,
-                            userDetails.getAuthorities());
+        UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(
+                        userDetails,
+                        null,
+                        userDetails.getAuthorities());
 
-            authentication.setDetails(
-                    new WebAuthenticationDetailsSource().buildDetails(request));
+        authentication.setDetails(
+                new WebAuthenticationDetailsSource().buildDetails(request));
 
-            SecurityContextHolder.getContext()
-                    .setAuthentication(authentication);
-            System.out.println("Authentication stored in SecurityContext");
-        }
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        System.out.println("Authentication: "
+                + SecurityContextHolder.getContext().getAuthentication());
 
         filterChain.doFilter(request, response);
+
+        System.out.println("After chain Authentication: "
+                + SecurityContextHolder.getContext().getAuthentication());
     }
 }

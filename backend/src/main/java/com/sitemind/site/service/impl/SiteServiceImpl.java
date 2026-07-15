@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import com.sitemind.common.exception.ResourceNotFoundException;
 
 @Service
 @RequiredArgsConstructor
@@ -47,5 +48,22 @@ public class SiteServiceImpl implements SiteService {
                 .stream()
                 .map(siteMapper::toResponse)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public SiteResponse getSite(Long siteId) {
+
+        Company company = currentUserService.getCurrentCompany();
+
+        Site site = siteRepository.findById(siteId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Construction site not found"));
+
+        if (!site.getCompany().getId().equals(company.getId())) {
+            throw new ResourceNotFoundException("Construction site not found");
+        }
+
+        return siteMapper.toResponse(site);
     }
 }

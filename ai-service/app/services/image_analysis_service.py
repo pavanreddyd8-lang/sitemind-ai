@@ -63,6 +63,8 @@ class ImageAnalysisService:
 
             "activity": scene.get("activity"),
 
+            "next_activity": scene.get("next_activity"),
+
             "summary": scene.get("summary"),
 
             "progress": scene.get("progress"),

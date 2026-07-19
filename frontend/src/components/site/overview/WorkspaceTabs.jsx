@@ -1,14 +1,25 @@
 import { Tab, Tabs } from "@mui/material";
 
 const tabs = [
+
     "Overview",
-    "Cameras",
-    "Workers",
-    "Attendance",
-    "Documents",
+
     "AI",
+
+    "Timeline",
+
+    "Cameras",
+
+    "Workers",
+
+    "Attendance",
+
+    "Documents",
+
     "Reports",
+
     "Settings"
+
 ];
 
 function WorkspaceTabs({ value, onChange }) {

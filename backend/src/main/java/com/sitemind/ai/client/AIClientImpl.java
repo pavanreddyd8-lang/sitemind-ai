@@ -37,7 +37,7 @@ public class AIClientImpl implements AIClient {
 
                     });
 
-            return restClient.post()
+            String json = restClient.post()
 
                     .uri(properties.getUrl() + "/analyze/image")
 
@@ -47,7 +47,13 @@ public class AIClientImpl implements AIClient {
 
                     .retrieve()
 
-                    .body(AIAnalysisResponse.class);
+                    .body(String.class);
+
+            System.out.println("\n========== RAW FASTAPI RESPONSE ==========");
+            System.out.println(json);
+
+            return new com.fasterxml.jackson.databind.ObjectMapper()
+                    .readValue(json, AIAnalysisResponse.class);
 
         } catch (Exception ex) {
 

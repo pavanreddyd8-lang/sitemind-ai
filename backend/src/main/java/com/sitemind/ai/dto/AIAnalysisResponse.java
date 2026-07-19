@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Data
 public class AIAnalysisResponse {
 
@@ -14,6 +16,9 @@ public class AIAnalysisResponse {
     private String nextStage;
 
     private String activity;
+
+    @JsonProperty("next_activity")
+    private String nextActivity;
 
     private String summary;
 
@@ -28,4 +33,5 @@ public class AIAnalysisResponse {
     private List<String> risks;
 
     private Double confidence;
+
 }

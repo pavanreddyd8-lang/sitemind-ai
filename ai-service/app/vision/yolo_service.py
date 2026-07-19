@@ -1,41 +1,62 @@
+from collections import Counter
+
 from ultralytics import YOLO
 
 
 class YoloService:
 
     def __init__(self):
+
         self.model = YOLO("yolo11n.pt")
 
     def detect(self, image_path):
 
-        print("Image:", image_path)
-
         results = self.model(
+
             image_path,
-            save=True,
+
+            save=False,
+
             verbose=False
+
         )
 
-        print(results)
-
-        print(results[0].boxes)
-
         detections = []
+
+        counts = Counter()
+
+        confidences = {}
 
         for box in results[0].boxes:
 
             cls = int(box.cls)
 
-            print(
-                self.model.names[cls],
-                float(box.conf)
-            )
+            label = self.model.names[cls]
+
+            confidence = round(float(box.conf), 2)
 
             detections.append({
-                "name": self.model.names[cls],
-                "confidence": round(float(box.conf), 2)
+
+                "label": label,
+
+                "confidence": confidence
+
             })
 
-        print("Detections:", detections)
+            counts[label] += 1
 
-        return detections
+            confidences.setdefault(label, []).append(confidence)
+
+        summary = {
+
+            "detections": detections,
+
+            "counts": dict(counts)
+
+        }
+
+        print("\n========== YOLO SUMMARY ==========")
+
+        print(summary)
+
+        return summary

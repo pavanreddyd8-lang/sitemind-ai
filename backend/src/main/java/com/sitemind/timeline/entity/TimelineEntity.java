@@ -24,6 +24,8 @@ public class TimelineEntity {
 
     private String activity;
 
+    private String nextActivity;
+
     private Integer progress;
 
     @Column(columnDefinition = "TEXT")

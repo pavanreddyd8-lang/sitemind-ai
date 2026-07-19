@@ -1,4 +1,10 @@
-import { Box, Typography, CircularProgress } from "@mui/material";
+import {
+    Box,
+    Typography,
+    CircularProgress,
+    Grid
+} from "@mui/material";
+
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -10,10 +16,17 @@ import QuickActions from "../../components/site/overview/QuickActions";
 import SectionHeader from "../../components/ui/SectionHeader";
 
 import CameraInventory from "../../components/site/camera/CameraInventory";
+import TimelineList from "../../components/site/timeline/TimelineList";
 import AIWorkspace from "../../components/site/ai/AIWorkspace";
+
+import SiteStatusCard from "../../components/site/dashboard/SiteStatusCard";
+import SafetyOverviewCard from "../../components/site/dashboard/SafetyOverviewCard";
 
 import { useSite } from "../../hooks/useSite";
 import { useSiteCameras } from "../../hooks/useSiteCameras";
+import { useDashboard } from "../../hooks/useDashboard";
+import AIRecommendationCard from "../../components/site/dashboard/AIRecommendationCard";
+import RecentTimelineCard from "../../components/site/dashboard/RecentTimelineCard";
 
 function SiteOverviewPage() {
 
@@ -31,7 +44,16 @@ function SiteOverviewPage() {
         isLoading: cameraLoading
     } = useSiteCameras(Number(siteId));
 
-    if (siteLoading || cameraLoading) {
+    const {
+        data: dashboard,
+        isLoading: dashboardLoading
+    } = useDashboard(Number(siteId));
+
+    if (
+        siteLoading ||
+        cameraLoading ||
+        dashboardLoading
+    ) {
 
         return (
 
@@ -54,7 +76,7 @@ function SiteOverviewPage() {
 
         {
             title: "Workers",
-            value: 0
+            value: dashboard?.workers ?? 0
         },
 
         {
@@ -63,13 +85,13 @@ function SiteOverviewPage() {
         },
 
         {
-            title: "Today's Attendance",
-            value: "0%"
+            title: "Construction Progress",
+            value: `${dashboard?.progress ?? 0}%`
         },
 
         {
             title: "AI Alerts",
-            value: 0
+            value: dashboard?.activeRisks ?? 0
         }
 
     ];
@@ -91,20 +113,64 @@ function SiteOverviewPage() {
                 onChange={setTab}
             />
 
-            {/* ================= Overview ================= */}
-
+            {/* Overview */}
             {tab === 0 && (
 
                 <>
 
-                    <OverviewStats
-                        stats={stats}
+                    <SiteStatusCard
+                        dashboard={dashboard}
                     />
 
-                    <SetupChecklist />
+                    <Grid
+                        container
+                        spacing={3}
+                        sx={{ mb: 3 }}
+                    >
 
-                    <SectionHeader
-                        title="Quick Actions"
+                        <Grid
+                            size={{
+                                xs: 12,
+                                md: 6
+                            }}
+                        >
+
+                            <SafetyOverviewCard
+                                dashboard={dashboard}
+                            />
+
+                        </Grid>
+
+                        <Grid
+                            size={{
+                                xs: 12,
+                                md: 6
+                            }}
+                        >
+
+                            <AIRecommendationCard
+                                dashboard={dashboard}
+                            />
+
+                        </Grid>
+
+                        <Grid
+                            size={{
+                                xs: 12
+                            }}
+                        >
+
+                            <OverviewStats
+                                stats={stats}
+                            />
+
+                        </Grid>
+
+                    </Grid>
+
+                    <SetupChecklist />
+                    <RecentTimelineCard
+                        siteId={Number(siteId)}
                     />
 
                     <QuickActions />
@@ -113,55 +179,8 @@ function SiteOverviewPage() {
 
             )}
 
-            {/* ================= Cameras ================= */}
-
+            {/* AI */}
             {tab === 1 && (
-
-                <CameraInventory
-                    siteId={Number(siteId)}
-                />
-
-            )}
-
-            {/* ================= Workers ================= */}
-
-            {tab === 2 && (
-
-                <Typography mt={4} color="text.secondary">
-
-                    Workers module coming soon.
-
-                </Typography>
-
-            )}
-
-            {/* ================= Attendance ================= */}
-
-            {tab === 3 && (
-
-                <Typography mt={4} color="text.secondary">
-
-                    Attendance module coming soon.
-
-                </Typography>
-
-            )}
-
-            {/* ================= Documents ================= */}
-
-            {tab === 4 && (
-
-                <Typography mt={4} color="text.secondary">
-
-                    Documents module coming soon.
-
-                </Typography>
-
-            )}
-
-            {/* ================= AI ================= */}
-
-            {tab === 5 && (
 
                 <AIWorkspace
                     siteId={Number(siteId)}
@@ -169,25 +188,33 @@ function SiteOverviewPage() {
 
             )}
 
-            {/* ================= Reports ================= */}
+            {/* Timeline */}
+            {tab === 2 && (
 
-            {tab === 6 && (
-
-                <Typography mt={4} color="text.secondary">
-
-                    Reports module coming soon.
-
-                </Typography>
+                <TimelineList
+                    siteId={Number(siteId)}
+                />
 
             )}
 
-            {/* ================= Settings ================= */}
+            {/* Cameras */}
+            {tab === 3 && (
 
-            {tab === 7 && (
+                <CameraInventory
+                    siteId={Number(siteId)}
+                />
 
-                <Typography mt={4} color="text.secondary">
+            )}
 
-                    Settings module coming soon.
+            {/* Future Modules */}
+            {tab >= 4 && (
+
+                <Typography
+                    mt={4}
+                    color="text.secondary"
+                >
+
+                    Coming Soon
 
                 </Typography>
 

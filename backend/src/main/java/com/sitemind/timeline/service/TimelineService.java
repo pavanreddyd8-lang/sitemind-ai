@@ -23,11 +23,16 @@ public class TimelineService {
     public void save(Long siteId, AIAnalysisResponse response) {
 
         try {
+            System.out.println("\n========== SPRING AI RESPONSE ==========");
+            System.out.println("Stage         : " + response.getStage());
+            System.out.println("Activity      : " + response.getActivity());
+            System.out.println("Next Activity : " + response.getNextActivity());
 
             TimelineEntity entity = TimelineEntity.builder()
                     .siteId(siteId)
                     .stage(response.getStage())
                     .activity(response.getActivity())
+                    .nextActivity(response.getNextActivity())
                     .progress(response.getProgress())
                     .summary(response.getSummary())
                     .workers(response.getWorkers())

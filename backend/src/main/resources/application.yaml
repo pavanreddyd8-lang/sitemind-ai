@@ -1,7 +1,7 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/sitemind
-    username: postgres
+    username: pavan
     password: pavan@143
 
   jpa:
